@@ -1,6 +1,8 @@
 document.addEventListener('DOMContentLoaded', () => {
     const generateBtn = document.getElementById('generate-btn');
     const numbersContainer = document.getElementById('lotto-numbers');
+    const themeToggle = document.getElementById('theme-toggle');
+    const body = document.body;
 
     const getNumberColor = (number) => {
         if (number <= 10) return '#fbc400'; // 노란색
@@ -39,6 +41,10 @@ document.addEventListener('DOMContentLoaded', () => {
     generateBtn.addEventListener('click', () => {
         const lottoNumbers = generateLottoNumbers();
         displayNumbers(lottoNumbers);
+    });
+
+    themeToggle.addEventListener('click', () => {
+        body.classList.toggle('dark-mode');
     });
 
     // 초기 로드 시 번호 생성
